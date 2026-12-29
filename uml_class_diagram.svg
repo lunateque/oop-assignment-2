@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="696" viewBox="0 0 1270 696" font-family="Inter, Noto Sans, sans-serif">
+  <defs>
+    <marker id="arrow-dep" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .cls-box { fill: #ffffff; stroke: #334155; stroke-width: 1.6; }
+      .cls-head { fill: #eff4fb; stroke: #334155; stroke-width: 1.6; }
+      .cls-head-abs { fill: #eef2ff; stroke: #334155; stroke-width: 1.6; }
+      .cls-head-main { fill: #f1f5f9; stroke: #334155; stroke-width: 1.6; }
+      .cls-title { font-size: 14.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .cls-title-abs { font-size: 14.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; font-style: italic; }
+      .cls-stereo { font-size: 10.2px; fill: #4338ca; text-anchor: middle; font-weight: 600; }
+      .cls-sub { font-size: 10.2px; fill: #475569; text-anchor: middle; font-style: italic; }
+      .member { font-family: "JetBrains Mono", "Liberation Mono", monospace; font-size: 10.8px; fill: #1e293b; }
+      .member-abs { font-family: "JetBrains Mono", "Liberation Mono", monospace; font-size: 10.8px; fill: #1e293b; font-style: italic; }
+      .static { text-decoration: underline; }
+      .sep { stroke: #94a3b8; stroke-width: 1.1; }
+      .rel-line { fill: none; stroke: #334155; stroke-width: 1.6; }
+      .dep-line { fill: none; stroke: #475569; stroke-width: 1.5; stroke-dasharray: 6 5; marker-end: url(#arrow-dep); }
+      .rel-lbl { font-size: 10.8px; fill: #334155; font-weight: 500; }
+      .mult { font-family: "JetBrains Mono", monospace; font-size: 11px; fill: #0f172a; font-weight: 600; }
+      .legend { font-size: 10.5px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1270" height="696" fill="#f8fafc" rx="8"/>
+
+  <!-- Main - - -> Driver (routed along clean top corridor) -->
+  <path class="dep-line" d="M 180,126 L 180,22 L 1075,22 L 1075,92"/>
+  <text class="rel-lbl" x="625" y="16" text-anchor="middle">&lt;&lt;creates&gt;&gt;</text>
+
+  <!-- Main - - -> Vehicle -->
+  <line class="dep-line" x1="325" y1="184" x2="433" y2="184"/>
+  <text class="rel-lbl" x="379" y="175" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+
+  <!-- Vehicle ◇--- Driver (aggregation: one Driver can serve multiple Vehicles) -->
+  <polygon points="805,184 818,176 831,184 818,192" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <line class="rel-line" x1="831" y1="184" x2="915" y2="184"/>
+  <text class="mult" x="810" y="169">0..*</text>
+  <text class="mult" x="880" y="169">0..1</text>
+  <text class="rel-lbl" x="870" y="203" text-anchor="middle">driver</text>
+
+  <!-- Generalization bus from Car, Motorcycle, Truck to Vehicle -->
+  <line class="rel-line" x1="215" y1="422" x2="215" y2="386"/>
+  <line class="rel-line" x1="620" y1="422" x2="620" y2="386"/>
+  <line class="rel-line" x1="1038" y1="422" x2="1038" y2="386"/>
+  <line class="rel-line" x1="215" y1="386" x2="1038" y2="386"/>
+  <line class="rel-line" x1="620" y1="386" x2="620" y2="360"/>
+  <polygon points="620,342 609,361 631,361" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text class="rel-lbl" x="642" y="362">extends</text>
+
+  <!-- ================= Main (x=35, y=126, w=290, h=116) ================= -->
+  <g filter="url(#shadow)">
+    <rect class="cls-box" x="35" y="126" width="290" height="116" rx="4"/>
+    <rect class="cls-head-main" x="35" y="126" width="290" height="44" rx="4"/>
+    <line class="sep" x1="35" y1="170" x2="325" y2="170" style="stroke:#334155;stroke-width:1.4"/>
+    <text class="cls-title" x="180" y="148">Main</text>
+    <text class="cls-sub" x="180" y="162">entry point and fleet loop</text>
+    <text class="member static" x="50" y="200">+ main(args : String[]) : void</text>
+    <text class="cls-sub" x="50" y="224" style="text-anchor:start;">creates Car, Motorcycle, Truck, Driver</text>
+  </g>
+
+  <!-- ================= Vehicle (x=435, y=46, w=370, h=296) ================= -->
+  <g filter="url(#shadow)">
+    <rect class="cls-box" x="435" y="46" width="370" height="296" rx="4"/>
+    <rect class="cls-head-abs" x="435" y="46" width="370" height="50" rx="4"/>
+    <line class="sep" x1="435" y1="96" x2="805" y2="96" style="stroke:#334155;stroke-width:1.4"/>
+    <text class="cls-stereo" x="620" y="64">&lt;&lt;abstract&gt;&gt;</text>
+    <text class="cls-title-abs" x="620" y="84">Vehicle</text>
+
+    <text class="member" x="451" y="117"># brand : String</text>
+    <text class="member" x="451" y="135">~ year : int</text>
+    <text class="member" x="451" y="153">- driver : Driver</text>
+
+    <line class="sep" x1="435" y1="166" x2="805" y2="166"/>
+
+    <text class="member" x="451" y="186">+ Vehicle(brand : String, year : int)</text>
+    <text class="member-abs" x="451" y="205">+ startEngine() : void</text>
+    <text class="member-abs" x="451" y="224">+ stopEngine() : void</text>
+    <text class="member" x="451" y="243">+ displayInfo() : void</text>
+    <text class="member" x="451" y="262">+ displayAssignedDriver() : void</text>
+    <text class="member" x="451" y="281">+ getBrand() : String</text>
+    <text class="member" x="451" y="300">+ getYear() : int</text>
+    <text class="member" x="451" y="319">+ getDriver() : Driver</text>
+    <text class="member" x="451" y="335">+ setDriver(driver : Driver) : void</text>
+  </g>
+
+  <!-- ================= Driver (x=915, y=94, w=320, h=182) ================= -->
+  <g filter="url(#shadow)">
+    <rect class="cls-box" x="915" y="94" width="320" height="196" rx="4"/>
+    <rect class="cls-head" x="915" y="94" width="320" height="44" rx="4"/>
+    <line class="sep" x1="915" y1="138" x2="1235" y2="138" style="stroke:#334155;stroke-width:1.4"/>
+    <text class="cls-title" x="1075" y="116">Driver</text>
+    <text class="cls-sub" x="1075" y="130">assigned to 0..* vehicles</text>
+
+    <text class="member" x="930" y="159">- name : String</text>
+    <text class="member" x="930" y="177">- licenseNumber : String</text>
+
+    <line class="sep" x1="915" y1="190" x2="1235" y2="190"/>
+
+    <text class="member" x="930" y="211">+ Driver(name : String,</text>
+    <text class="member" x="930" y="226">         licenseNumber : String)</text>
+    <text class="member" x="930" y="244">+ getName() : String</text>
+    <text class="member" x="930" y="261">+ getLicenseNumber() : String</text>
+    <text class="member" x="930" y="278">+ displayDriverInfo() : void</text>
+  </g>
+
+  <!-- ================= Car (x=35, y=422, w=360, h=212) ================= -->
+  <g filter="url(#shadow)">
+    <rect class="cls-box" x="35" y="422" width="360" height="228" rx="4"/>
+    <rect class="cls-head" x="35" y="422" width="360" height="38" rx="4"/>
+    <line class="sep" x1="35" y1="460" x2="395" y2="460" style="stroke:#334155;stroke-width:1.4"/>
+    <text class="cls-title" x="215" y="446">Car</text>
+
+    <text class="member" x="50" y="481">- doors : int</text>
+    <text class="member" x="50" y="499">- fuelType : String</text>
+
+    <line class="sep" x1="35" y1="512" x2="395" y2="512"/>
+
+    <text class="member" x="50" y="532">+ Car(brand : String, year : int,</text>
+    <text class="member" x="50" y="548">      doors : int, fuelType : String)</text>
+    <text class="member" x="50" y="568">+ getDoors() : int</text>
+    <text class="member" x="50" y="587">+ getFuelType() : String</text>
+    <text class="member" x="50" y="606">+ startEngine() : void</text>
+    <text class="member" x="50" y="623">+ stopEngine() : void</text>
+    <text class="member" x="50" y="640">+ displayInfo() : void</text>
+  </g>
+
+  <!-- ================= Motorcycle (x=425, y=422, w=390, h=212) ================= -->
+  <g filter="url(#shadow)">
+    <rect class="cls-box" x="425" y="422" width="390" height="228" rx="4"/>
+    <rect class="cls-head" x="425" y="422" width="390" height="38" rx="4"/>
+    <line class="sep" x1="425" y1="460" x2="815" y2="460" style="stroke:#334155;stroke-width:1.4"/>
+    <text class="cls-title" x="620" y="446">Motorcycle</text>
+
+    <text class="member" x="441" y="481">- hasSidecar : boolean</text>
+
+    <line class="sep" x1="425" y1="512" x2="815" y2="512"/>
+
+    <text class="member" x="441" y="532">+ Motorcycle(brand : String, year : int,</text>
+    <text class="member" x="441" y="548">             hasSidecar : boolean)</text>
+    <text class="member" x="441" y="568">+ hasSidecar() : boolean</text>
+    <text class="member" x="441" y="587">+ startEngine() : void</text>
+    <text class="member" x="441" y="606">+ stopEngine() : void</text>
+    <text class="member" x="441" y="625">+ displayInfo() : void</text>
+  </g>
+
+  <!-- ================= Truck (x=845, y=422, w=390, h=212) ================= -->
+  <g filter="url(#shadow)">
+    <rect class="cls-box" x="845" y="422" width="390" height="228" rx="4"/>
+    <rect class="cls-head" x="845" y="422" width="390" height="38" rx="4"/>
+    <line class="sep" x1="845" y1="460" x2="1235" y2="460" style="stroke:#334155;stroke-width:1.4"/>
+    <text class="cls-title" x="1040" y="446">Truck</text>
+
+    <text class="member" x="861" y="481">- capacity : double</text>
+    <text class="member" x="861" y="499">- numAxles : int</text>
+
+    <line class="sep" x1="845" y1="512" x2="1235" y2="512"/>
+
+    <text class="member" x="861" y="532">+ Truck(brand : String, year : int,</text>
+    <text class="member" x="861" y="548">        capacity : double, numAxles : int)</text>
+    <text class="member" x="861" y="568">+ getCapacity() : double</text>
+    <text class="member" x="861" y="587">+ getNumAxles() : int</text>
+    <text class="member" x="861" y="606">+ startEngine() : void</text>
+    <text class="member" x="861" y="623">+ stopEngine() : void</text>
+    <text class="member" x="861" y="640">+ displayInfo() : void</text>
+  </g>
+
+  <!-- Legend -->
+  <text class="legend" x="35" y="676">Visibility:  + public   - private   # protected   ~ package-private (default)   italic = abstract   underlined = static   |   Hollow triangle = inheritance   Hollow diamond = aggregation</text>
+</svg>
